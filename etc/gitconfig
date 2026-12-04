@@ -1,41 +1,51 @@
 [core]
-	editor = "code --wait"
-	autocrlf = input
-	eol = lf
+        editor = "code --wait"
+        autocrlf = input
+        eol = lf
+
 [alias]
-	b = branch
-	c = checkout
-	co = checkout
-	cm = commit
-	cp = cherry-pick
-	amend = commit --amend
-	s = status
-	prune-dry = remote prune origin --dry-run
-	prune-all = remote prune origin
-	ls = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(green)%C(bold)%ad%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --date=short
-	origin-d = git push --delete origin
-	st = stash
-	st-ls = stash list
-	gone = ! git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D
-	ds = diff --staged
+        b = branch
+        c = checkout
+        co = checkout
+        ci = "commit --signoff"
+        cp = cherry-pick
+        amend = commit --amend
+        s = status
+        prune-dry = remote prune origin --dry-run
+        prune-all = remote prune origin
+        ls = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(green)%C(bold)%ad%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --date=short
+        origin-d = git push --delete origin
+        st = stash
+        st-ls = stash list
+        gone = ! git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D
+        ds = diff --staged
+        push-rebase = push --force-with-lease
 
 [user]
-	email = nico.vanlaerebeke@gmail.com
-	name = Nico Van Laerebeke
+        name = Nico Van Laerebeke
+
+[includeIf "gitdir:/home/nvanlaerebeke/projects/<name>/"]
+        path = ~/.gitconfig-work
+
+[includeIf "gitdir:/home/nvanlaerebeke/projects/personal/"]
+        path = ~/.gitconfig-personal
 
 [credential]
-	helper = store
+        helper = store
 
 [merge]
-	ff = no
+        ff = no
 
 [pull]
-	rebase = true
-
+        rebase = true
 [rerere]
-	enabled = true
+        enabled = true
 
 [push]
-	autoSetupRemote = true
+        autoSetupRemote = true
 
-
+[filter "lfs"]
+        required = true
+        clean = git-lfs clean -- %f
+        smudge = git-lfs smudge -- %f
+        process = git-lfs filter-process
